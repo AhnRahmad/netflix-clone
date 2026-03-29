@@ -1,0 +1,349 @@
+/* Custom styles yang nggak ada di Tailwind */
+
+/* Smooth scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom scrollbar untuk carousel nanti */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #141414;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+/* Navbar transparent di awal, solid pas scroll */
+.navbar-scrolled {
+    background-color: #141414;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* Hero gradient overlay extra */
+.hero-overlay {
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,0.8) 0%,
+        rgba(0,0,0,0.4) 60%,
+        rgba(0,0,0,0.7) 100%
+    );
+}
+/* ==========================================
+   FEATURE SECTIONS STYLES
+   ========================================== */
+
+/* Smooth reveal animation pas scroll */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Video container biar pas di dalam frame TV/Device */
+.video-container {
+    position: absolute;
+    overflow: hidden;
+}
+
+/* Download card animation */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 20px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+.download-card {
+    animation: slideUp 0.6s ease-out;
+}
+
+/* Hover effect pada section images */
+.feature-image {
+    transition: transform 0.3s ease;
+}
+
+.feature-image:hover {
+    transform: scale(1.02);
+}
+/* ==========================================
+   FAQ SECTION STYLES
+   ========================================== */
+
+/* FAQ Item container */
+.faq-item {
+    margin-bottom: 0.5rem;
+}
+
+/* FAQ Question button */
+.faq-question {
+    cursor: pointer;
+    user-select: none;
+}
+
+/* FAQ Answer panel - default tertutup */
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease;
+}
+
+/* Kalau FAQ aktif, jawaban muncul */
+.faq-item.active .faq-answer {
+    max-height: 500px; /* Cukup besar buat konten */
+}
+
+/* Icon rotation pas aktif */
+.faq-icon {
+    transition: transform 0.3s ease;
+}
+
+.faq-item.active .faq-icon {
+    transform: rotate(45deg);
+}
+
+/* Hover effect pada question */
+.faq-question:hover {
+    background-color: #414141;
+}
+
+/* Smooth text rendering */
+.faq-answer p {
+    margin-bottom: 1rem;
+}
+
+.faq-answer p:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================
+   FOOTER STYLES
+   ========================================== */
+
+footer {
+    background-color: #000;
+}
+
+footer a {
+    color: #757575;
+    transition: color 0.2s ease;
+}
+
+footer a:hover {
+    color: #fff;
+}
+
+footer select {
+    background-color: transparent;
+    color: #fff;
+    border: 1px solid #757575;
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    cursor: pointer;
+}
+
+footer select option {
+    background-color: #000;
+    color: #fff;
+}
+
+footer select:focus {
+    border-color: #fff;
+    outline: none;
+}
+
+/* ==========================================
+   MOVIE CONTENT ROWS STYLES
+   ========================================== */
+
+/* Hide scrollbar tapi tetap bisa scroll */
+.scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+    display: none;
+}
+
+/* Movie container */
+.movie-container {
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    padding-right: 4rem;
+}
+
+/* Movie card */
+.movie-card {
+    flex: 0 0 auto;
+    width: 160px;
+    height: 240px;
+    position: relative;
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+    .movie-card {
+        width: 240px;
+        height: 360px;
+    }
+}
+
+/* Hover effect - Netflix style */
+.movie-card:hover {
+    transform: scale(1.08);
+    z-index: 10;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+}
+
+.movie-card:hover .movie-info {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Movie image */
+.movie-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Movie info overlay (muncul pas hover) */
+.movie-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.95), transparent);
+    padding: 1rem;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+}
+
+/* Action buttons */
+.movie-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.action-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.5);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.action-btn:hover {
+    border-color: white;
+    background: rgba(255,255,255,0.2);
+}
+
+.action-btn.play {
+    background: white;
+    color: black;
+    border-color: white;
+}
+
+.action-btn.play:hover {
+    background: rgba(255,255,255,0.8);
+}
+
+/* Movie metadata */
+.movie-meta {
+    font-size: 0.75rem;
+    color: #46d369; /* Netflix green */
+    font-weight: bold;
+}
+
+.movie-title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-top: 0.25rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Row navigation arrows */
+.row-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 60px;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    border: none;
+    color: white;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.movie-row:hover .row-nav {
+    opacity: 1;
+}
+
+.row-nav:hover {
+    background: rgba(0,0,0,0.7);
+}
+
+.row-nav.prev {
+    left: 0;
+}
+
+.row-nav.next {
+    right: 0;
+}
+
+/* Top 10 number badge */
+.top-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 3rem;
+    font-weight: bold;
+    color: black;
+    text-shadow: 
+        -2px -2px 0 #fff,
+        2px -2px 0 #fff,
+        -2px 2px 0 #fff,
+        2px 2px 0 #fff;
+    line-height: 1;
+    padding: 0.5rem;
+}

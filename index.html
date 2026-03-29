@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone - Watch TV Shows Online</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-black text-white">
+    
+    <!-- NAVBAR -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500">
+        <div class="px-4 md:px-12 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <div class="text-red-600 font-bold text-2xl md:text-4xl tracking-tighter cursor-pointer">
+                NETFLIX
+            </div>
+            
+            <!-- Right Side -->
+            <div class="flex items-center gap-4">
+                <select class="bg-transparent border border-gray-600 rounded px-2 py-1 text-sm">
+                    <option value="en">English</option>
+                    <option value="id">Bahasa Indonesia</option>
+                </select>
+                <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-1.5 rounded font-medium text-sm transition">
+                    Sign In
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="relative h-screen flex items-center justify-center">
+        <!-- Background dengan gradient fallback -->
+        <div class="absolute inset-0 bg-gradient-to-b from-black/70 via-black/50 to-black z-0"></div>
+        <div class="absolute inset-0 bg-[url('https://assets.nflxext.com/ffe/siteui/vlv3/9d3533b2-0e2b-40b2-95e0-ecd7979cc88b/2b3b8e81-1f0d-4010-8c31-9035c8b8a6d9/ID-en-20240311-popsignuptwoweeks-perspective_alpha_website_large.jpg')] bg-cover bg-center z-[-1]"></div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 max-w-3xl mx-auto mt-16">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">
+                Unlimited movies, TV shows, and more
+            </h1>
+            <p class="text-lg md:text-2xl mb-6">
+                Watch anywhere. Cancel anytime.
+            </p>
+            <p class="text-base md:text-lg mb-4">
+                Ready to watch? Enter your email to create or restart your membership.
+            </p>
+            
+            <!-- Email Input -->
+            <div class="flex flex-col md:flex-row gap-2 justify-center max-w-2xl mx-auto">
+                <input 
+                    type="email" 
+                    placeholder="Email address" 
+                    class="flex-1 px-4 py-3 bg-black/50 border border-gray-600 rounded text-white placeholder-gray-400 focus:outline-none focus:border-white"
+                >
+                <button class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded font-semibold text-lg flex items-center justify-center gap-2 transition">
+                    Get Started
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- FEATURE SECTION 1: Enjoy on your TV -->
+<section class="border-b-8 border-gray-800 py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 md:px-8">
+        <div class="flex flex-col md:flex-row items-center gap-8 md:gap-16">
+            
+            <!-- Teks Kiri -->
+            <div class="flex-1 text-center md:text-left">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">
+                    Enjoy on your TV
+                </h2>
+                <p class="text-lg md:text-2xl text-gray-300">
+                    Watch on Smart TVs, Playstation, Xbox, Chromecast, Apple TV, Blu-ray players, and more.
+                </p>
+            </div>
+            
+            <!-- Gambar Kanan -->
+            <div class="flex-1 relative">
+                <img 
+                    src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/tv.png" 
+                    alt="TV"
+                    class="relative z-10 w-full"
+                >
+                <!-- Video di dalam TV -->
+                <div class="absolute top-[21%] left-[13%] right-[13%] bottom-[26%] z-0 overflow-hidden">
+                    <video 
+                        autoplay 
+                        muted 
+                        loop 
+                        playsinline
+                        class="w-full h-full object-cover"
+                    >
+                        <source src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/video-tv-0819.m4v" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- FEATURE SECTION 2: Download -->
+<section class="border-b-8 border-gray-800 py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 md:px-8">
+        <div class="flex flex-col md:flex-row-reverse items-center gap-8 md:gap-16">
+            
+            <!-- Teks Kanan (di-reverse jadi kanan) -->
+            <div class="flex-1 text-center md:text-left">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">
+                    Download your shows to watch offline
+                </h2>
+                <p class="text-lg md:text-2xl text-gray-300">
+                    Save your favorites easily and always have something to watch.
+                </p>
+            </div>
+            
+            <!-- Gambar Kiri -->
+            <div class="flex-1 relative">
+                <img 
+                    src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/mobile-0819.jpg" 
+                    alt="Download"
+                    class="w-full"
+                >
+                
+                <!-- Download Card Overlay -->
+                <div class="absolute bottom-[8%] left-[50%] transform -translate-x-1/2 bg-black border-2 border-gray-600 rounded-xl p-3 flex items-center gap-4 min-w-[280px] md:min-w-[350px] shadow-2xl">
+                    <img 
+                        src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/boxshot.png" 
+                        alt="Movie poster"
+                        class="h-16 md:h-20 rounded"
+                    >
+                    <div class="flex-1">
+                        <div class="font-bold text-white">Stranger Things</div>
+                        <div class="text-blue-500 text-sm">Downloading...</div>
+                    </div>
+                    <!-- Animated Download Icon -->
+                    <div class="w-12 h-12">
+                        <img 
+                            src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/download-icon.gif" 
+                            alt="Downloading"
+                            class="w-full h-full"
+                        >
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- FEATURE SECTION 3: Watch Everywhere -->
+<section class="border-b-8 border-gray-800 py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 md:px-8">
+        <div class="flex flex-col md:flex-row items-center gap-8 md:gap-16">
+            
+            <!-- Teks Kiri -->
+            <div class="flex-1 text-center md:text-left">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">
+                    Watch everywhere
+                </h2>
+                <p class="text-lg md:text-2xl text-gray-300">
+                    Stream unlimited movies and TV shows on your phone, tablet, laptop, and TV.
+                </p>
+            </div>
+            
+            <!-- Gambar Kanan -->
+            <div class="flex-1 relative">
+                <img 
+                    src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/device-pile.png" 
+                    alt="Devices"
+                    class="relative z-10 w-full"
+                >
+                <!-- Video di dalam device -->
+                <div class="absolute top-[10%] left-[18%] right-[18%] bottom-[20%] z-0 overflow-hidden">
+                    <video 
+                        autoplay 
+                        muted 
+                        loop 
+                        playsinline
+                        class="w-full h-full object-cover"
+                    >
+                        <source src="https://assets.nflxext.com/ffe/siteui/acquisition/ourStory/fuji/desktop/video-devices-id.m4v" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- FEATURE SECTION 4: Kids -->
+<section class="border-b-8 border-gray-800 py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 md:px-8">
+        <div class="flex flex-col md:flex-row-reverse items-center gap-8 md:gap-16">
+            
+            <!-- Teks Kanan -->
+            <div class="flex-1 text-center md:text-left">
+                <h2 class="text-3xl md:text-5xl font-bold mb-4">
+                    Create profiles for kids
+                </h2>
+                <p class="text-lg md:text-2xl text-gray-300">
+                    Send kids on adventures with their favorite characters in a space made just for them—free with your membership.
+                </p>
+            </div>
+            
+            <!-- Gambar Kiri -->
+            <div class="flex-1">
+                <img 
+                    src="https://occ-0-2773-2774.1.nflxso.net/dnm/api/v6/19OhWN7dG9mIuBZ7dCcXOlBaB3M/AAAABejKYujIIDQciqmGJJ8GgXvROa8gfe8G9d3k6fTZ0-sWJEYL-1uU-LK7JSj5u8wG8JGzTQ5om4wEmoEJy5es4d3R7R0GpfIQTfM.png?r=fcd" 
+                    alt="Kids profile"
+                    class="w-full"
+                >
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="border-b-8 border-gray-800 py-16 md:py-24">
+    <div class="max-w-4xl mx-auto px-4 md:px-8">
+        
+        <!-- Judul -->
+        <h2 class="text-3xl md:text-5xl font-bold text-center mb-8">
+            Frequently Asked Questions
+        </h2>
+        
+        <!-- FAQ Container -->
+        <div class="space-y-2" id="faq-container">
+            
+            <!-- FAQ Item 1 -->
+            <div class="faq-item bg-gray-800">
+                <button class="faq-question w-full flex items-center justify-between p-6 text-left text-lg md:text-2xl font-medium hover:bg-gray-700 transition">
+                    <span>What is Netflix?</span>
+                    <svg class="faq-icon w-8 h-8 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </button>
+                <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                    <div class="p-6 pt-0 text-lg md:text-xl text-gray-300 leading-relaxed">
+                        Netflix is a streaming service that offers a wide variety of award-winning TV shows, movies, anime, documentaries, and more on thousands of internet-connected devices.
+                        <br><br>
+                        You can watch as much as you want, whenever you want without a single commercial – all for one low monthly price. There's always something new to discover and new TV shows and movies are added every week!
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="faq-item bg-gray-800">
+                <button class="faq-question w-full flex items-center justify-between p-6 text-left text-lg md:text-2xl font-medium hover:bg-gray-700 transition">
+                    <span>How much does Netflix cost?</span>
+                    <svg class="faq-icon w-8 h-8 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </button>
+                <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                    <div class="p-6 pt-0 text-lg md:text-xl text-gray-300 leading-relaxed">
+                        Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee. Plans range from IDR 54,000 to IDR 186,000 a month. No extra costs, no contracts.
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="faq-item bg-gray-800">
+                <button class="faq-question w-full flex items-center justify-between p-6 text-left text-lg md:text-2xl font-medium hover:bg-gray-700 transition">
+                    <span>Where can I watch?</span>
+                    <svg class="faq-icon w-8 h-8 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </button>
+                <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                    <div class="p-6 pt-0 text-lg md:text-xl text-gray-300 leading-relaxed">
+                        Watch anywhere, anytime. Sign in with your Netflix account to watch instantly on the web at netflix.com from your personal computer or on any internet-connected device that offers the Netflix app, including smart TVs, smartphones, tablets, streaming media players and game consoles.
+                        <br><br>
+                        You can also download your favorite shows with the iOS, Android, or Windows 10 app. Use downloads to watch while you're on the go and without an internet connection. Take Netflix with you anywhere.
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="faq-item bg-gray-800">
+                <button class="faq-question w-full flex items-center justify-between p-6 text-left text-lg md:text-2xl font-medium hover:bg-gray-700 transition">
+                    <span>How do I cancel?</span>
+                    <svg class="faq-icon w-8 h-8 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </button>
+                <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                    <div class="p-6 pt-0 text-lg md:text-xl text-gray-300 leading-relaxed">
+                        Netflix is flexible. There are no pesky contracts and no commitments. You can easily cancel your account online in two clicks. There are no cancellation fees – start or stop your account anytime.
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 5 -->
+            <div class="faq-item bg-gray-800">
+                <button class="faq-question w-full flex items-center justify-between p-6 text-left text-lg md:text-2xl font-medium hover:bg-gray-700 transition">
+                    <span>What can I watch on Netflix?</span>
+                    <svg class="faq-icon w-8 h-8 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </button>
+                <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                    <div class="p-6 pt-0 text-lg md:text-xl text-gray-300 leading-relaxed">
+                        Netflix has an extensive library of feature films, documentaries, TV shows, anime, award-winning Netflix originals, and more. Watch as much as you want, anytime you want.
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 6 -->
+            <div class="faq-item bg-gray-800">
+                <button class="faq-question w-full flex items-center justify-between p-6 text-left text-lg md:text-2xl font-medium hover:bg-gray-700 transition">
+                    <span>Is Netflix good for kids?</span>
+                    <svg class="faq-icon w-8 h-8 flex-shrink-0 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                </button>
+                <div class="faq-answer max-h-0 overflow-hidden transition-all duration-300 ease-out">
+                    <div class="p-6 pt-0 text-lg md:text-xl text-gray-300 leading-relaxed">
+                        The Netflix Kids experience is included in your membership to give parents control while kids enjoy family-friendly TV shows and movies in their own space.
+                        <br><br>
+                        Kids profiles come with PIN-protected parental controls that let you restrict the maturity rating of content kids can watch and block specific titles you don't want kids to see.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CTA di bawah FAQ -->
+        <div class="text-center mt-12">
+            <p class="text-lg md:text-xl mb-4">
+                Ready to watch? Enter your email to create or restart your membership.
+            </p>
+            <div class="flex flex-col md:flex-row gap-2 justify-center max-w-2xl mx-auto">
+                <input 
+                    type="email" 
+                    placeholder="Email address" 
+                    class="flex-1 px-4 py-3 bg-black/50 border border-gray-600 rounded text-white placeholder-gray-400 focus:outline-none focus:border-white"
+                >
+                <button class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded font-semibold text-lg flex items-center justify-center gap-2 transition">
+                    Get Started
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- MOVIE CONTENT ROWS -->
+<section class="py-8 bg-black">
+    <div class="pl-4 md:pl-12 space-y-8">
+        
+        <!-- ROW 1: Trending Now -->
+        <div class="movie-row">
+            <h3 class="text-xl md:text-2xl font-bold mb-4 hover:text-white cursor-pointer flex items-center gap-2 group">
+                Trending Now
+                <svg class="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </h3>
+            <div class="flex gap-2 overflow-x-scroll scrollbar-hide pb-4 movie-container" id="trending-row">
+                <!-- Movies akan di-generate via JS -->
+            </div>
+        </div>
+
+        <!-- ROW 2: Top 10 Movies -->
+        <div class="movie-row">
+            <h3 class="text-xl md:text-2xl font-bold mb-4 hover:text-white cursor-pointer flex items-center gap-2 group">
+                Top 10 Movies in Indonesia Today
+                <svg class="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </h3>
+            <div class="flex gap-2 overflow-x-scroll scrollbar-hide pb-4 movie-container" id="top10-row">
+                <!-- Movies akan di-generate via JS -->
+            </div>
+        </div>
+
+        <!-- ROW 3: New Releases -->
+        <div class="movie-row">
+            <h3 class="text-xl md:text-2xl font-bold mb-4 hover:text-white cursor-pointer flex items-center gap-2 group">
+                New Releases
+                <svg class="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </h3>
+            <div class="flex gap-2 overflow-x-scroll scrollbar-hide pb-4 movie-container" id="new-row">
+                <!-- Movies akan di-generate via JS -->
+            </div>
+        </div>
+
+        <!-- ROW 4: Action & Adventure -->
+        <div class="movie-row">
+            <h3 class="text-xl md:text-2xl font-bold mb-4 hover:text-white cursor-pointer flex items-center gap-2 group">
+                Action & Adventure
+                <svg class="w-5 h-5 opacity-0 group-hover:opacity-100 transition-opacity text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+            </h3>
+            <div class="flex gap-2 overflow-x-scroll scrollbar-hide pb-4 movie-container" id="action-row">
+                <!-- Movies akan di-generate via JS -->
+            </div>
+        </div>
+
+    </div>
+</section>
+
+    <!-- FOOTER -->
+<footer class="py-16 text-gray-400 text-sm">
+    <div class="max-w-6xl mx-auto px-4 md:px-8">
+        
+        <!-- Contact Text -->
+        <p class="mb-6">
+            Questions? Call <a href="#" class="underline hover:text-white">007-803-321-2130</a>
+        </p>
+        
+        <!-- Links Grid -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+            
+            <!-- Column 1 -->
+            <div class="space-y-3">
+                <a href="#" class="block hover:underline">FAQ</a>
+                <a href="#" class="block hover:underline">Investor Relations</a>
+                <a href="#" class="block hover:underline">Privacy</a>
+                <a href="#" class="block hover:underline">Speed Test</a>
+            </div>
+            
+            <!-- Column 2 -->
+            <div class="space-y-3">
+                <a href="#" class="block hover:underline">Help Center</a>
+                <a href="#" class="block hover:underline">Jobs</a>
+                <a href="#" class="block hover:underline">Cookie Preferences</a>
+                <a href="#" class="block hover:underline">Legal Notices</a>
+            </div>
+            
+            <!-- Column 3 -->
+            <div class="space-y-3">
+                <a href="#" class="block hover:underline">Account</a>
+                <a href="#" class="block hover:underline">Ways to Watch</a>
+                <a href="#" class="block hover:underline">Corporate Information</a>
+                <a href="#" class="block hover:underline">Only on Netflix</a>
+            </div>
+            
+            <!-- Column 4 -->
+            <div class="space-y-3">
+                <a href="#" class="block hover:underline">Media Center</a>
+                <a href="#" class="block hover:underline">Terms of Use</a>
+                <a href="#" class="block hover:underline">Contact Us</a>
+            </div>
+            
+        </div>
+        
+        <!-- Language Selector -->
+        <div class="mb-6">
+            <select class="bg-transparent border border-gray-600 rounded px-4 py-2 text-white focus:outline-none focus:border-white cursor-pointer">
+                <option value="en">English</option>
+                <option value="id">Bahasa Indonesia</option>
+            </select>
+        </div>
+        
+        <!-- Copyright -->
+        <p class="text-sm">Netflix Indonesia</p>
+        
+    </div>
+</footer>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+</body>
+</html>
